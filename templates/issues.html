@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Issued Books — Library{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>📋 Issued Books</h1>
+  <a href="{{ url_for('issue_book') }}" class="btn btn-primary">+ Issue New Book</a>
+</div>
+
+<div class="card" style="padding:0; overflow:hidden;">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>User</th>
+          <th>Book</th>
+          <th>Issue Date</th>
+          <th>Due Date</th>
+          <th>Return Date</th>
+          <th>Status</th>
+          <th>Fine</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if issues %}
+          {% for i in issues %}
+          <tr>
+            <td class="text-mute">#{{ i.issue_id }}</td>
+            <td>{{ i.user_name }}</td>
+            <td><strong>{{ i.book_title }}</strong></td>
+            <td>{{ i.issue_date }}</td>
+            <td>
+              {% if i.status == 'Issued' and i.due_date < today %}
+                <span style="color:var(--red); font-weight:700;">{{ i.due_date }} ⚠️</span>
+              {% else %}
+                {{ i.due_date }}
+              {% endif %}
+            </td>
+            <td>{{ i.return_date if i.return_date else '—' }}</td>
+            <td>
+              {% if i.status == 'Issued' %}
+                <span class="badge badge-amber">Issued</span>
+              {% else %}
+                <span class="badge badge-green">Returned</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if i.fine_amount %}
+                {% if i.paid_status == 'Paid' %}
+                  <span class="badge badge-green">₹{{ "%.0f"|format(i.fine_amount) }} Paid</span>
+                {% else %}
+                  <span class="badge badge-red">₹{{ "%.0f"|format(i.fine_amount) }} Due</span>
+                {% endif %}
+              {% else %}
+                <span class="text-mute">—</span>
+              {% endif %}
+            </td>
+            <td>
+              <div class="action-group">
+                {% if i.status == 'Issued' %}
+                  <a href="{{ url_for('return_book', issue_id=i.issue_id) }}"
+                     class="btn btn-primary btn-sm">↩ Return</a>
+                {% endif %}
+                {% if i.fine_amount and i.paid_status == 'Unpaid' %}
+                  <form action="{{ url_for('pay_fine', issue_id=i.issue_id) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-amber btn-sm">💰 Pay Fine</button>
+                  </form>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="9" style="text-align:center; padding:2rem; color:var(--ink-mute);">
+              No issue records found.
+              <a href="{{ url_for('issue_book') }}">Issue a book →</a>
+            </td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

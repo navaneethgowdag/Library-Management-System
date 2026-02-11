@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Users — Library{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>👤 Registered Users</h1>
+  <a href="{{ url_for('add_user') }}" class="btn btn-primary">+ Add User</a>
+</div>
+
+<div class="card" style="padding:0; overflow:hidden;">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Type</th>
+          <th>Joined On</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if users %}
+          {% for u in users %}
+          <tr>
+            <td class="text-mute">{{ u.user_id }}</td>
+            <td><strong>{{ u.name }}</strong></td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.phone if u.phone else '—' }}</td>
+            <td>
+              {% if u.user_type == 'Faculty' %}
+                <span class="badge badge-amber">Faculty</span>
+              {% else %}
+                <span class="badge badge-blue">Student</span>
+              {% endif %}
+            </td>
+            <td class="text-mute">{{ u.joined_on }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="6" style="text-align:center; padding:2rem; color:var(--ink-mute);">
+              No users registered. <a href="{{ url_for('add_user') }}">Add a user →</a>
+            </td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}All Books — Library{% endblock %}
+
+{% block content %}
+
+<!-- ── Stat Strip ──────────────────────────── -->
+<div class="stats">
+  <div class="stat-card">
+    <div class="stat-num">{{ books | length }}</div>
+    <div class="stat-lbl">Total Titles</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">{{ books | sum(attribute='total_copies') }}</div>
+    <div class="stat-lbl">Total Copies</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">{{ books | sum(attribute='available_copies') }}</div>
+    <div class="stat-lbl">Available</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">
+      {{ books | sum(attribute='total_copies') - books | sum(attribute='available_copies') }}
+    </div>
+    <div class="stat-lbl">Issued Out</div>
+  </div>
+</div>
+
+<!-- ── Books Table ────────────────────────── -->
+<div class="page-header">
+  <h1>📚 Book Catalogue</h1>
+  <a href="{{ url_for('add_book') }}" class="btn btn-primary">+ Add New Book</a>
+</div>
+
+<div class="card" style="padding:0; overflow:hidden;">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>ISBN</th>
+          <th>Category</th>
+          <th>Copies</th>
+          <th>Available</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if books %}
+          {% for b in books %}
+          <tr>
+            <td class="text-mute">{{ loop.index }}</td>
+            <td><strong>{{ b.title }}</strong></td>
+            <td>{{ b.author }}</td>
+            <td><code style="font-size:.82rem;">{{ b.isbn }}</code></td>
+            <td>
+              <span class="badge badge-blue">{{ b.category_name }}</span>
+            </td>
+            <td class="text-right">{{ b.total_copies }}</td>
+            <td class="text-right">
+              {% if b.available_copies > 0 %}
+                <span class="badge badge-green">{{ b.available_copies }}</span>
+              {% else %}
+                <span class="badge badge-red">0</span>
+              {% endif %}
+            </td>
+            <td>
+              <div class="action-group">
+                <a href="{{ url_for('edit_book', book_id=b.book_id) }}" class="btn btn-secondary btn-sm">✏️ Edit</a>
+                <form action="{{ url_for('delete_book', book_id=b.book_id) }}" method="POST"
+                      onsubmit="return confirm('Delete {{ b.title }}?');" style="display:inline;">
+                  <button type="submit" class="btn btn-danger btn-sm">🗑 Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="8" style="text-align:center; padding:2rem; color:var(--ink-mute);">
+              No books found. <a href="{{ url_for('add_book') }}">Add the first book →</a>
+            </td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

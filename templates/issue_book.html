@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Issue Book — Library{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>📤 Issue a Book</h1>
+  <a href="{{ url_for('view_issues') }}" class="btn btn-secondary">← View All Issues</a>
+</div>
+
+<div class="card">
+  {% if not books %}
+    <div class="flash-box flash-warning">
+      ⚠️ No books are currently available for issue.
+      <a href="{{ url_for('index') }}">View catalogue</a>
+    </div>
+  {% elif not users %}
+    <div class="flash-box flash-warning">
+      ⚠️ No users registered.
+      <a href="{{ url_for('add_user') }}">Add a user first</a>
+    </div>
+  {% else %}
+  <form method="POST">
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="user_id">Select User</label>
+        <select id="user_id" name="user_id" required>
+          <option value="" disabled selected>— Choose user —</option>
+          {% for u in users %}
+            <option value="{{ u.user_id }}">{{ u.name }} ({{ u.email }})</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="book_id">Select Book</label>
+        <select id="book_id" name="book_id" required>
+          <option value="" disabled selected>— Choose book —</option>
+          {% for b in books %}
+            <option value="{{ b.book_id }}">{{ b.title }} — {{ b.author }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="due_date">Due Date</label>
+        <input type="date" id="due_date" name="due_date"
+               min="{{ today }}" required />
+        <small class="text-mute">Default: 14 days from today recommended</small>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">📤 Issue Book</button>
+      <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+  {% endif %}
+</div>
+
+<!-- Fine Policy info -->
+<div class="card" style="background:var(--amber-bg); border-color:#e8cdb0;">
+  <h3 style="color:var(--amber); margin-bottom:.5rem;">📜 Fine Policy</h3>
+  <p style="color:var(--amber); font-size:.9rem;">
+    A fine of <strong>₹5 per day</strong> will be charged for each day the book is returned
+    after the due date. Fines are calculated automatically on return.
+  </p>
+</div>
+
+<script>
+  // Auto-set due date to today + 14 days
+  const dueDateInput = document.getElementById('due_date');
+  if (dueDateInput && !dueDateInput.value) {
+    const d = new Date();
+    d.setDate(d.getDate() + 14);
+    dueDateInput.value = d.toISOString().split('T')[0];
+  }
+</script>
+{% endblock %}

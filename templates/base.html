@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Library Management System{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <!-- ══ Top Bar ══════════════════════════════ -->
+  <header class="topbar">
+    <a class="topbar-brand" href="{{ url_for('index') }}">
+      <!-- Book SVG icon -->
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H4zm1 2h14v14H5V4zm2 2v2h10V6H7zm0 4v2h10v-2H7zm0 4v2h6v-2H7z"/>
+      </svg>
+      Library Management System
+    </a>
+    <span style="font-size:.82rem; opacity:.7;">DBMS Mini Project · SQLite + Flask</span>
+  </header>
+
+  <!-- ══ Navigation ═══════════════════════════ -->
+  <nav>
+    <a href="{{ url_for('index') }}"
+       class="{% if request.endpoint == 'index' %}active{% endif %}">📚 Books</a>
+    <a href="{{ url_for('add_book') }}"
+       class="{% if request.endpoint == 'add_book' %}active{% endif %}">➕ Add Book</a>
+    <a href="{{ url_for('view_issues') }}"
+       class="{% if request.endpoint == 'view_issues' %}active{% endif %}">📋 Issues</a>
+    <a href="{{ url_for('issue_book') }}"
+       class="{% if request.endpoint == 'issue_book' %}active{% endif %}">📤 Issue Book</a>
+    <a href="{{ url_for('view_users') }}"
+       class="{% if request.endpoint in ['view_users','add_user'] %}active{% endif %}">👤 Users</a>
+  </nav>
+
+  <!-- ══ Main Content ══════════════════════════ -->
+  <main>
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash-box flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    &copy; 2024 &nbsp;|&nbsp; Library Management System &nbsp;|&nbsp;
+    Built with Flask &amp; SQLite &nbsp;·&nbsp; DBMS Lab Project
+  </footer>
+
+</body>
+</html>
