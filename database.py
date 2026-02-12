@@ -101,50 +101,17 @@ def init_db():
     # ── Seed Data ────────────────────────────────────────────
     # Categories
     categories = [
-        ("Computer Science",   "Programming, algorithms, databases"),
-        ("Mathematics",        "Calculus, algebra, statistics"),
-        ("Physics",            "Classical and modern physics"),
-        ("Literature",         "Fiction, poetry, drama"),
-        ("History",            "World and regional history"),
-    ]
+            ("Computer Science",   "Programming, algorithms, databases"),
+            ("Mathematics",        "Calculus, algebra, statistics"),
+            ("Physics",            "Classical and modern physics"),
+            ("Literature",         "Fiction, poetry, drama"),
+            ("History",            "World and regional history"),
+            ("Other",              "Other and general topics"),
+        ]
     cur.executemany(
         "INSERT OR IGNORE INTO CATEGORY (category_name, description) VALUES (?, ?)",
         categories
     )
-
-    # Admin
-    cur.execute(
-        "INSERT OR IGNORE INTO ADMIN (username, password) VALUES (?, ?)",
-        ("admin", "admin123")
-    )
-
-    # Sample users
-    users = [
-        ("Alice Johnson",  "alice@college.edu",   "9876543210", "Student"),
-        ("Bob Smith",      "bob@college.edu",     "9876543211", "Faculty"),
-        ("Carol Williams", "carol@college.edu",   "9876543212", "Student"),
-    ]
-    cur.executemany(
-        "INSERT OR IGNORE INTO USERS (name, email, phone, user_type) VALUES (?,?,?,?)",
-        users
-    )
-
-    # Sample books
-    cur.execute("SELECT category_id FROM CATEGORY WHERE category_name='Computer Science'")
-    row = cur.fetchone()
-    if row:
-        cs_id = row[0]
-        books = [
-            ("Introduction to Algorithms", "Cormen et al.",  "978-0262033848", cs_id, 3, 3),
-            ("Clean Code",                 "Robert Martin",  "978-0132350884", cs_id, 2, 2),
-            ("Database System Concepts",   "Silberschatz",   "978-0078022159", cs_id, 4, 4),
-        ]
-        cur.executemany(
-            """INSERT OR IGNORE INTO BOOKS
-               (title, author, isbn, category_id, total_copies, available_copies)
-               VALUES (?,?,?,?,?,?)""",
-            books
-        )
 
     conn.commit()
     conn.close()

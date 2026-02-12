@@ -82,26 +82,6 @@ CREATE TABLE IF NOT EXISTS FINE (
         ON DELETE CASCADE ON UPDATE CASCADE
 );
 
--- ── Sample seed data ─────────────────────────────────────────
-INSERT OR IGNORE INTO ADMIN  (username, password) VALUES ('admin', 'admin123');
-
-INSERT OR IGNORE INTO CATEGORY (category_name, description) VALUES
-    ('Computer Science', 'Programming, algorithms, databases'),
-    ('Mathematics',       'Calculus, algebra, statistics'),
-    ('Physics',           'Classical and modern physics'),
-    ('Literature',        'Fiction, poetry, drama'),
-    ('History',           'World and regional history');
-
-INSERT OR IGNORE INTO USERS (name, email, phone, user_type) VALUES
-    ('Alice Johnson',  'alice@college.edu',  '9876543210', 'Student'),
-    ('Bob Smith',      'bob@college.edu',    '9876543211', 'Faculty'),
-    ('Carol Williams', 'carol@college.edu',  '9876543212', 'Student');
-
-INSERT OR IGNORE INTO BOOKS (title, author, isbn, category_id, total_copies, available_copies)
-VALUES
-    ('Introduction to Algorithms', 'Cormen et al.', '978-0262033848', 1, 3, 3),
-    ('Clean Code',                 'Robert Martin', '978-0132350884', 1, 2, 2),
-    ('Database System Concepts',   'Silberschatz',  '978-0078022159', 1, 4, 4);
 
 -- ============================================================
 -- END OF SCHEMA
